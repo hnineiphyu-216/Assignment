@@ -1,0 +1,17 @@
+# Java compiled files
+*.class
+
+# Maven build folder
+target/
+
+# IDE settings
+.vscode/
+.idea/
+.settings/
+.project
+.classpath
+
+# Logs
+*.log
+# Java compiled files
+*.class
