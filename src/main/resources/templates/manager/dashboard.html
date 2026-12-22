@@ -29,6 +29,17 @@
         <main class="main-area">
             <div class="page-wrap">
                 <section>
+                    <div class="access-message" role="status">
+                        Managers can reset their own password and passwords for Members in their departments only.
+                    </div>
+                    <a class="button button-secondary"
+                       th:href="@{/manager/employees/{id}/reset-password(id=${managerId})}">Reset my password</a>
+                    <script th:if="${passwordMessage}" th:inline="javascript">
+                        window.alert([[${passwordMessage}]]);
+                    </script>
+                    <script th:if="${passwordError}" th:inline="javascript">
+                        window.alert([[${passwordError}]]);
+                    </script>
                     <div class="content-grid">
                         <section class="panel employee-panel">
                             <div class="panel-heading">
@@ -50,6 +61,9 @@
                                             <td th:text="${e.dept_name}"></td>
 
                                         </tr>
+                                        <tr th:if="${#lists.isEmpty(departments)}">
+                                            <td colspan="2" class="empty-state">No departments available.</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -60,7 +74,7 @@
                         <section class="panel employee-panel">
                             <div class="panel-heading">
                                 <div>
-                                    <h2>Employee and Department</h2>
+                                    <h2>Department Members</h2>
                                 </div>
                             </div>
                             <div class="table-scroll">
@@ -72,6 +86,7 @@
                                             <th>Email</th>
                                             <th>Role</th>
                                             <th>Department name</th>
+                                            <th>Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -81,6 +96,13 @@
                                             <td th:text="${e.email}"></td>
                                             <td th:text="${e.role}"></td>
                                             <td th:text="${e.dept_name}"></td>
+                                            <td class="table-actions">
+                                                <a class="button button-secondary table-action"
+                                                   th:href="@{/manager/employees/{id}/reset-password(id=${e.id})}">Reset password</a>
+                                            </td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(employeeWithDept)}">
+                                            <td colspan="6" class="empty-state">No department members available.</td>
                                         </tr>
                                     </tbody>
                                 </table>

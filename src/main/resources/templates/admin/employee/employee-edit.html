@@ -34,9 +34,14 @@
                             <option value="Admin">Admin</option>
                         </select>
                     </label>
-                    <label class="field" for="password">Password
-                        <input id="password" type="password" th:field="*{password}" minlength="6"
-                               placeholder="Leave blank to keep the current password">
+                    <label class="field" for="departmentIds">Departments
+                        <select id="departmentIds" name="departmentIds" multiple size="4">
+                            <option th:each="department : ${departments}"
+                                    th:value="${department.id}"
+                                    th:text="${department.dept_name}"
+                                    th:selected="${selectedDepartmentIds.contains(department.id)}"></option>
+                        </select>
+                        <span>Select the departments this employee belongs to.</span>
                     </label>
                     <div class="modal-footer">
                         <a th:href="@{/employee}" class="button button-secondary">Cancel</a>

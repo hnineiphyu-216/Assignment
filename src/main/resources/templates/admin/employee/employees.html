@@ -50,6 +50,15 @@
                     </div><a th:href="@{/employee/add}" class="button button-primary">＋
                         Add Employee</a>
                 </div>
+                <script th:if="${passwordMessage}" th:inline="javascript">
+                    window.alert([[${passwordMessage}]]);
+                </script>
+                <script th:if="${passwordError}" th:inline="javascript">
+                    window.alert([[${passwordError}]]);
+                </script>
+                <div class="access-message" role="status">
+                    Admins can reset their own password and Member passwords only.
+                </div>
                 <section class="panel directory-panel">
                     <div class="table-scroll">
                         <table class="directory-table">
@@ -71,6 +80,9 @@
                                     <td class="table-actions">
                                         <a class="button button-secondary table-action"
                                            th:href="@{/employee/{id}/edit(id=${e.id})}">Edit</a>
+                                        <a class="button button-secondary table-action"
+                                           th:if="${#strings.toLowerCase(e.role) == 'member' or e.id == currentAdminId}"
+                                           th:href="@{/employee/{id}/reset-password(id=${e.id})}">Reset password</a>
                                         <form th:action="@{/employee/{id}/delete(id=${e.id})}"
                                               method="post"
                                               onsubmit="return confirm('Delete this employee?');">

@@ -393,6 +393,19 @@ tbody tr:hover td { background: #fafbfe; }
 .directory-table th { padding: 14px 16px; }
 .directory-table td { padding: 14px 16px; }
 .empty-state { text-align: center; color: #98a0af; }
+.access-message {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border: 1px solid #e8ebff;
+    border-radius: 10px;
+    background: #f7f8ff;
+    color: #5965b7;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.success-message { border-color: #d7eee5; background: #f3fbf7; color: #347b5b; }
+.error-message { border-color: #f3d8dc; background: #fff6f7; color: #b73e4e; }
+.department-list { margin-top: 18px; }
 .footer {
     padding: 20px 2px 4px;
     display: flex;

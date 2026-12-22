@@ -37,7 +37,45 @@
         <main class="main-area">
             <div class="page-wrap">
                 <section>
+                    <div class="access-message" role="status">
+                        Admins can reset their own password and Member passwords only. Managers can reset their own password and Members in their assigned departments.
+                    </div>
+                    <div class="access-message success-message" role="status" th:if="${departmentMessage}"
+                         th:text="${departmentMessage}"></div>
+                    <div class="access-message error-message" role="alert" th:if="${departmentError}"
+                         th:text="${departmentError}"></div>
                     <div class="content-grid">
+                        <section class="panel employee-panel" id="departments">
+                            <div class="panel-heading">
+                                <h2>Departments</h2>
+                            </div>
+                            <form th:action="@{/admin/departments}" method="post">
+                                <label class="field" for="departmentName">Create department
+                                    <input id="departmentName" name="departmentName" type="text"
+                                           maxlength="150" required>
+                                </label>
+                                <button type="submit" class="button button-primary">Create department</button>
+                            </form>
+                            <div class="table-scroll department-list">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="department, row : ${departments}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${department.dept_name}"></td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(departments)}">
+                                            <td colspan="2" class="empty-state">No departments yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
                         <section class="panel employee-panel">
                             <div class="panel-heading">
                                 <div>

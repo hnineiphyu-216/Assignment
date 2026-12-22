@@ -69,6 +69,14 @@
                                 <label class="field" for="employeePassword">Password
                                     <input id="employeePassword" type="password" th:field="*{password}" minlength="6" required>
                                 </label>
+                                <label class="field" for="departmentIds">Departments
+                                    <select id="departmentIds" name="departmentIds" multiple size="4">
+                                        <option th:each="department : ${departments}"
+                                                th:value="${department.id}"
+                                                th:text="${department.dept_name}"></option>
+                                    </select>
+                                    <span>Select the departments this employee belongs to.</span>
+                                </label>
                                 <div class="modal-footer">
                                     <a th:href="@{/employee}" class="button button-secondary">Cancel</a>
                                     <button type="submit" class="button button-primary">Save →</button>
